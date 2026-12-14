@@ -97,7 +97,11 @@ public class Pv7xStylesScreen extends Screen {
             if (y + cellH < gridY || y > bottom - 20) continue;
             boolean active = filtered.get(i).equals(selected);
             ctx.fill(x, y, x + cellW, y + cellH, active ? 0xFF294766 : PANEL2);
-            ctx.drawBorder(x, y, cellW, cellH, active ? BLUE : 0xFF34445A);
+           int borderColor = active ? BLUE : 0xFF34445A;
+ctx.fill(x, y, x + cellW, y + 1, borderColor);
+ctx.fill(x, y + cellH - 1, x + cellW, y + cellH, borderColor);
+ctx.fill(x, y, x + 1, y + cellH, borderColor);
+ctx.fill(x + cellW - 1, y, x + cellW, y + cellH, borderColor);
             ctx.drawText(textRenderer, shortName(filtered.get(i)), x + 7, y + 9, TEXT, false);
             ctx.drawText(textRenderer, active ? "AUSGEWÄHLT" : "Ansehen", x + 7, y + 67, active ? 0xFF83D6A4 : MUTED, false);
             ctx.fill(x + 29, y + 29, x + 61, y + 59, 0xFF344B62);
@@ -125,7 +129,10 @@ public class Pv7xStylesScreen extends Screen {
 
     private void button(DrawContext ctx, int x, int y, int w, int h, String label) {
         ctx.fill(x, y, x + w, y + h, PANEL2);
-        ctx.drawBorder(x, y, w, h, 0xFF40536A);
+        ctx.fill(x, y, x + w, y + 1, 0xFF40536A);
+ctx.fill(x, y + h - 1, x + w, y + h, 0xFF40536A);
+ctx.fill(x, y, x + 1, y + h, 0xFF40536A);
+ctx.fill(x + w - 1, y, x + w, y + h, 0xFF40536A);
         ctx.drawCenteredTextWithShadow(textRenderer, label, x + w / 2, y + 9, TEXT);
     }
 
